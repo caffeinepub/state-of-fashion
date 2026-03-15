@@ -8,11 +8,11 @@ import { Calendar, Instagram, MapPin, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-import heroBanner from "/assets/uploads/Fashion-Illustration-LO2-Jui-Mahalley-2--1.jpg";
 import logoImg from "/assets/uploads/Screenshot-2026-03-15-at-15.46.50-1.png";
 import curtainPoster from "/assets/uploads/Screenshot-2026-03-15-at-21.11.25-3-1.png";
 import scheduleLeft from "/assets/uploads/Screenshot-2026-03-16-at-00.08.37-2.png";
 import scheduleRight from "/assets/uploads/Screenshot-2026-03-16-at-00.08.51-1.png";
+import heroBanner from "/assets/uploads/Screenshot-2026-03-16-at-00.46.16-1.png";
 import mudraHands from "/assets/uploads/image-1.png";
 
 // ——————————————————————————————————————————

@@ -7,12 +7,33 @@ export interface None {
     __kind__: "None";
 }
 export type Option<T> = Some<T> | None;
+export interface TransformationInput {
+    context: Uint8Array;
+    response: http_request_result;
+}
+export interface TransformationOutput {
+    status: bigint;
+    body: Uint8Array;
+    headers: Array<http_header>;
+}
 export interface Submission {
     name: string;
     email: string;
     message?: string;
 }
+export interface http_header {
+    value: string;
+    name: string;
+}
+export interface http_request_result {
+    status: bigint;
+    body: Uint8Array;
+    headers: Array<http_header>;
+}
 export interface backendInterface {
     getAllSubmissions(): Promise<Array<Submission>>;
+    getWebhookUrl(): Promise<string>;
+    setWebhookUrl(url: string): Promise<void>;
     submit(name: string, email: string, message: string | null): Promise<void>;
+    transform(input: TransformationInput): Promise<TransformationOutput>;
 }

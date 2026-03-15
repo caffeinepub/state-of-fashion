@@ -4,74 +4,10 @@ import { Label } from "@/components/ui/label";
 import { Toaster } from "@/components/ui/sonner";
 import { Textarea } from "@/components/ui/textarea";
 import { useActor } from "@/hooks/useActor";
-import {
-  Calendar,
-  Clock,
-  Instagram,
-  MapPin,
-  Menu,
-  Sparkles,
-  Twitter,
-  X,
-} from "lucide-react";
+import { Calendar, Instagram, MapPin, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
-
-// ——————————————————————————————————————————
-// Data
-// ——————————————————————————————————————————
-
-const BRANDS = [
-  {
-    name: "Rang Studio",
-    desc: "Vibrant block-print silhouettes reimagined for urban streets.",
-    img: "/assets/generated/brand-rang-studio.dim_400x300.jpg",
-  },
-  {
-    name: "Mirchi Label",
-    desc: "Spicy streetwear with chilli-red motifs and attitude.",
-    img: "/assets/generated/brand-mirchi-label.dim_400x300.jpg",
-  },
-  {
-    name: "Tikka Threads",
-    desc: "Turmeric-dyed fabrics fused with contemporary tailoring.",
-    img: "/assets/generated/brand-tikka-threads.dim_400x300.jpg",
-  },
-  {
-    name: "Gulal Co.",
-    desc: "Festival-colour palettes in every drop, every season.",
-    img: "/assets/generated/brand-gulal-co.dim_400x300.jpg",
-  },
-  {
-    name: "Masala Muse",
-    desc: "Spice-market textures woven into minimal luxury pieces.",
-    img: "/assets/generated/brand-masala-muse.dim_400x300.jpg",
-  },
-  {
-    name: "Desi Edit",
-    desc: "Bold block-print geometry for the globally conscious wearer.",
-    img: "/assets/generated/brand-desi-edit.dim_400x300.jpg",
-  },
-];
-
-const THEME_PILLARS = [
-  {
-    icon: "✦",
-    title: "Modern Masala",
-    desc: "The daring fusion of Indian desi culture and cutting-edge contemporary fashion — where centuries of craftsmanship collide with today's global trends.",
-  },
-  {
-    icon: "🌶",
-    title: "Get Spicy",
-    desc: "Bold, expressive, unapologetic customisation. Your body, your rules, your spice level. Turn up the heat on every look.",
-  },
-  {
-    icon: "◈",
-    title: "Desi Aesthetic",
-    desc: "Celebrating South Asian visual heritage in modern contexts — from block-print motifs to kalamkari to the vivid chaos of a bazaar.",
-  },
-];
 
 // ——————————————————————————————————————————
 // Nav
@@ -83,7 +19,6 @@ function Nav() {
   const links = [
     { label: "About", href: "#about" },
     { label: "Theme", href: "#theme" },
-    { label: "Brands", href: "#brands" },
     { label: "Event", href: "#event" },
     { label: "RSVP", href: "#rsvp" },
   ];
@@ -97,7 +32,7 @@ function Nav() {
           className="flex items-center gap-3"
         >
           <img
-            src="/assets/generated/sof-logo-transparent.dim_600x300.png"
+            src="/assets/generated/sof-logo-transparent.dim_400x400.png"
             alt="State of Fashion"
             className="h-10 w-auto object-contain"
           />
@@ -159,93 +94,40 @@ function Nav() {
 }
 
 // ——————————————————————————————————————————
-// Hero
+// Hero — Full red artwork, no crop, RSVP only
 // ——————————————————————————————————————————
 
 function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={{
-        backgroundImage: "url('/assets/generated/hero-bg.dim_1600x900.jpg')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-      }}
+      className="relative min-h-screen flex flex-col items-center justify-between bg-white"
     >
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-background/75" />
-      {/* Warm spice glow */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse 80% 60% at 50% 60%, oklch(0.55 0.20 30 / 0.25), transparent)",
-        }}
-      />
+      {/* Artwork — object-contain so nothing gets cut */}
+      <div className="flex-1 w-full flex items-center justify-center">
+        <img
+          src="/assets/uploads/ChatGPT-Image-Mar-15-2026-07_19_06-PM-1-1.png"
+          alt="State of Fashion 2026"
+          className="w-full h-full object-contain"
+          style={{ maxHeight: "calc(100vh - 120px)" }}
+        />
+      </div>
 
-      <div className="relative z-10 text-center px-4 max-w-5xl mx-auto">
+      {/* RSVP button pinned at bottom */}
+      <div className="w-full flex items-center justify-center pb-10">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
+          transition={{ duration: 0.8, delay: 0.4 }}
         >
-          {/* Eyebrow */}
-          <p className="text-xs tracking-[0.35em] uppercase text-primary mb-6 font-body">
-            A Student-Led Fashion Initiative
-          </p>
-
-          {/* Main title */}
-          <h1 className="font-display text-6xl sm:text-8xl md:text-[110px] font-bold leading-none tracking-tight mb-6 gold-text">
-            STATE OF
-            <br />
-            FASHION
-          </h1>
-
-          {/* Theme subtitle */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, delay: 0.3 }}
-            className="ornamental-divider mb-6"
+          <Button
+            asChild
+            size="lg"
+            data-ocid="hero.primary_button"
+            className="bg-primary text-primary-foreground hover:opacity-90 text-sm tracking-[0.2em] uppercase font-semibold px-12 py-6 rounded-none shadow-spice transition-all duration-300"
           >
-            <span className="text-primary text-lg sm:text-2xl font-display italic font-medium tracking-wide">
-              Modern Masala Max: Get Spicy
-            </span>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.9, delay: 0.5 }}
-            className="text-muted-foreground text-base sm:text-lg max-w-xl mx-auto mb-10 font-body tracking-wide"
-          >
-            A student-led platform for up-and-coming fashion brands.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.7 }}
-          >
-            <Button
-              asChild
-              size="lg"
-              data-ocid="hero.primary_button"
-              className="bg-primary text-primary-foreground hover:opacity-90 text-sm tracking-[0.2em] uppercase font-semibold px-10 py-6 rounded-none shadow-spice transition-all duration-300"
-            >
-              <a href="#rsvp">RSVP Now ✦</a>
-            </Button>
-          </motion.div>
-        </motion.div>
-
-        {/* Scroll indicator */}
-        <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-primary/50 text-2xl"
-        >
-          ↓
+            <a href="#rsvp">RSVP Now ✦</a>
+          </Button>
         </motion.div>
       </div>
     </section>
@@ -273,9 +155,9 @@ function About() {
               Our Story
             </p>
             <h2 className="font-display text-5xl sm:text-6xl font-bold leading-tight text-foreground">
-              We Are
+              What is
               <br />
-              <span className="gold-text">State of Fashion</span>
+              <span className="gold-text">SOF?</span>
             </h2>
             <div className="mt-6 w-16 h-px bg-primary" />
           </div>
@@ -283,22 +165,16 @@ function About() {
           {/* Right */}
           <div>
             <p className="text-muted-foreground text-lg leading-relaxed font-body mb-6">
-              State of Fashion is a bold, student-led fashion event that exists
-              to champion emerging and up-and-coming brands — giving them a real
-              runway, a real audience, and a real moment to shine.
-            </p>
-            <p className="text-muted-foreground text-lg leading-relaxed font-body mb-6">
-              Born out of a deep love for creativity and a frustration with the
-              barriers facing new designers, we believe fashion should be
-              accessible, expressive, and unapologetically diverse.
+              State of Fashion (SOF) is a student-led fashion event organised by
+              the students of FAD International, Mumbai, created to spotlight
+              the coolest brands on the block! It was born from a deep love for
+              creativity and the belief that fashion should be accessible,
+              expressive and unapologetically diverse.
             </p>
             <p className="text-muted-foreground text-lg leading-relaxed font-body">
-              This year, we go further. Under the theme{" "}
-              <span className="text-primary font-semibold">
-                Modern Masala Max: Get Spicy
-              </span>
-              , we celebrate customisation, desi aesthetics, and the fearless
-              fusion of heritage and modernity.
+              This year, we go a step further. SOF celebrates the rise of
+              customisation, the emergence of India on global fashion platforms
+              and the fearless fusion of heritage with modernity.
             </p>
           </div>
         </motion.div>
@@ -308,10 +184,12 @@ function About() {
 }
 
 // ——————————————————————————————————————————
-// Theme
+// Theme — Curtain Reveal with hands
 // ——————————————————————————————————————————
 
 function Theme() {
+  const [revealed, setRevealed] = useState(false);
+
   return (
     <section id="theme" className="py-28 spice-gradient overflow-hidden">
       <div className="container mx-auto px-4">
@@ -320,114 +198,143 @@ function Theme() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <p className="text-xs tracking-[0.3em] uppercase text-primary mb-4 font-body">
             2026 Theme
           </p>
-          <h2 className="font-display text-5xl sm:text-7xl font-bold gold-text leading-tight">
-            Modern Masala Max
-          </h2>
-          <p className="font-display text-3xl sm:text-4xl italic text-primary mt-2">
-            Get Spicy
-          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-          {THEME_PILLARS.map((p, i) => (
-            <motion.div
-              key={p.title}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="relative p-8 border border-primary/20 bg-card/60 backdrop-blur-sm"
-              data-ocid={`theme.card.${i + 1}`}
-            >
-              {/* Corner ornaments */}
-              <span className="absolute top-3 left-3 text-primary/30 text-xs">
-                ◆
-              </span>
-              <span className="absolute top-3 right-3 text-primary/30 text-xs">
-                ◆
-              </span>
-              <span className="absolute bottom-3 left-3 text-primary/30 text-xs">
-                ◆
-              </span>
-              <span className="absolute bottom-3 right-3 text-primary/30 text-xs">
-                ◆
-              </span>
-
-              <div className="text-4xl mb-5">{p.icon}</div>
-              <h3 className="font-display text-2xl font-bold text-foreground mb-4">
-                {p.title}
-              </h3>
-              <p className="text-muted-foreground font-body leading-relaxed">
-                {p.desc}
-              </p>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-// ——————————————————————————————————————————
-// Brands
-// ——————————————————————————————————————————
-
-function Brands() {
-  return (
-    <section id="brands" className="py-28 mandala-bg">
-      <div className="container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+        {/* Curtain stage */}
+        <button
+          type="button"
+          className="relative w-full max-w-4xl mx-auto block overflow-hidden cursor-pointer focus:outline-none bg-black"
+          style={{ minHeight: "560px" }}
+          onClick={() => setRevealed((v) => !v)}
+          data-ocid="theme.curtain.toggle"
+          aria-label={revealed ? "Close curtain" : "Reveal theme"}
         >
-          <p className="text-xs tracking-[0.3em] uppercase text-primary mb-4 font-body">
-            Featured
-          </p>
-          <h2 className="font-display text-5xl sm:text-6xl font-bold text-foreground">
-            The <span className="gold-text">Brands</span>
-          </h2>
-        </motion.div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {BRANDS.map((brand, i) => (
-            <motion.div
-              key={brand.name}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="brand-card-hover group cursor-pointer"
-              data-ocid={`brands.item.${i + 1}`}
+          {/* Revealed content — the theme poster fills the entire stage */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={revealed ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.6, delay: revealed ? 0.45 : 0 }}
+            className="absolute inset-0"
+          >
+            <img
+              src="/assets/uploads/Screenshot-2026-03-15-at-21.11.25-3-1.png"
+              alt="Modern Masala Max: Get Spicy — SOF 2026"
+              className="absolute inset-0 w-full h-full object-contain"
+            />
+            {/* Click-to-close hint overlaid at the bottom */}
+            <div
+              className="absolute bottom-0 left-0 right-0 flex items-center justify-center pb-5 pt-10"
+              style={{
+                background:
+                  "linear-gradient(0deg, rgba(0,0,0,0.55), transparent)",
+              }}
             >
-              <div className="relative overflow-hidden">
+              <motion.p
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
+                className="text-xs tracking-[0.3em] uppercase font-body"
+                style={{ color: "oklch(0.78 0.16 75)" }}
+              >
+                ✦ &nbsp; Click to close &nbsp; ✦
+              </motion.p>
+            </div>
+          </motion.div>
+
+          {/* Left curtain panel — plain red, no text */}
+          <motion.div
+            animate={revealed ? { x: "-100%" } : { x: "0%" }}
+            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+            className="absolute inset-y-0 left-0 w-1/2 z-10"
+            style={{
+              backgroundColor: "#CC0000",
+              boxShadow:
+                "inset -8px 0 24px oklch(0 0 0 / 0.3), 4px 0 32px oklch(0 0 0 / 0.4)",
+            }}
+          >
+            {/* Gold trim edge */}
+            <div
+              className="absolute right-0 top-0 bottom-0 w-[3px]"
+              style={{
+                background:
+                  "linear-gradient(180deg, oklch(0.78 0.16 75 / 0.6), oklch(0.72 0.18 55 / 0.9), oklch(0.78 0.16 75 / 0.6))",
+                boxShadow: "0 0 12px oklch(0.72 0.18 55 / 0.5)",
+              }}
+            />
+          </motion.div>
+
+          {/* Right curtain panel — plain red, no text */}
+          <motion.div
+            animate={revealed ? { x: "100%" } : { x: "0%" }}
+            transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+            className="absolute inset-y-0 right-0 w-1/2 z-10"
+            style={{
+              backgroundColor: "#CC0000",
+              boxShadow:
+                "inset 8px 0 24px oklch(0 0 0 / 0.3), -4px 0 32px oklch(0 0 0 / 0.4)",
+            }}
+          >
+            {/* Gold trim edge */}
+            <div
+              className="absolute left-0 top-0 bottom-0 w-[3px]"
+              style={{
+                background:
+                  "linear-gradient(180deg, oklch(0.78 0.16 75 / 0.6), oklch(0.72 0.18 55 / 0.9), oklch(0.78 0.16 75 / 0.6))",
+                boxShadow: "0 0 12px oklch(0.72 0.18 55 / 0.5)",
+              }}
+            />
+          </motion.div>
+
+          {/* Hands — centered at the curtain seam, animate outward on reveal */}
+          <AnimatePresence>
+            {!revealed && (
+              <motion.div
+                key="hands"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }}
+                transition={{ duration: 0.3 }}
+                className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none"
+              >
                 <img
-                  src={brand.img}
-                  alt={brand.name}
-                  className="w-full h-56 object-cover transition-transform duration-500 group-hover:scale-105"
-                  loading="lazy"
+                  src="/assets/uploads/image-1.png"
+                  alt="Hands drawing curtains"
+                  className="w-64 sm:w-80 object-contain drop-shadow-xl"
                 />
-                {/* Overlay on hover */}
-                <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-300" />
-              </div>
-              <div className="p-5 border border-t-0 border-border bg-card">
-                <h3 className="font-display text-xl font-bold text-foreground mb-1">
-                  {brand.name}
-                </h3>
-                <p className="text-muted-foreground text-sm font-body">
-                  {brand.desc}
-                </p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          {/* Closed state — bottom hint strip */}
+          <AnimatePresence>
+            {!revealed && (
+              <motion.div
+                key="hint"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute bottom-0 left-0 right-0 z-30 flex items-center justify-center pb-5 pt-3"
+                style={{
+                  background:
+                    "linear-gradient(0deg, oklch(0 0 0 / 0.5), transparent)",
+                }}
+              >
+                <motion.p
+                  animate={{ opacity: [0.5, 1, 0.5] }}
+                  transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
+                  className="text-xs tracking-[0.3em] uppercase font-body"
+                  style={{ color: "oklch(0.78 0.16 75)" }}
+                >
+                  ✦ &nbsp; Click to reveal &nbsp; ✦
+                </motion.p>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </button>
       </div>
     </section>
   );
@@ -438,24 +345,6 @@ function Brands() {
 // ——————————————————————————————————————————
 
 function EventDetails() {
-  const schedule = [
-    {
-      time: "5:00 PM",
-      label: "Registration & Welcome",
-      icon: <Clock size={16} />,
-    },
-    {
-      time: "6:00 PM",
-      label: "The Fashion Show",
-      icon: <Sparkles size={16} />,
-    },
-    {
-      time: "8:00 PM",
-      label: "Networking & Afterparty",
-      icon: <Sparkles size={16} />,
-    },
-  ];
-
   return (
     <section id="event" className="py-28 spice-gradient">
       <div className="container mx-auto px-4">
@@ -491,7 +380,7 @@ function EventDetails() {
                   Date
                 </p>
                 <p className="font-display text-2xl font-bold text-foreground">
-                  March 28, 2026
+                  25th April, 2026
                 </p>
               </div>
             </motion.div>
@@ -510,7 +399,7 @@ function EventDetails() {
                   Venue
                 </p>
                 <p className="font-display text-2xl font-bold text-foreground">
-                  Main Auditorium, Campus
+                  FAD International, Pali Hill, Bandra
                 </p>
               </div>
             </motion.div>
@@ -523,25 +412,41 @@ function EventDetails() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h3 className="font-display text-2xl font-bold text-foreground mb-6 text-center">
+            <h3 className="font-display text-2xl font-bold text-foreground mb-8 text-center">
               Schedule
             </h3>
-            <div className="space-y-0">
-              {schedule.map((item, i) => (
-                <div
-                  key={item.time}
-                  className="flex items-center gap-6 p-5 border border-border bg-card/40 hover:bg-card/80 transition-colors"
-                  data-ocid={`event.schedule.item.${i + 1}`}
-                >
-                  <div className="text-primary">{item.icon}</div>
-                  <span className="font-display text-xl font-bold text-primary w-24 shrink-0">
-                    {item.time}
-                  </span>
-                  <span className="text-foreground font-body tracking-wide">
-                    {item.label}
-                  </span>
+
+            {/* Two colourful stamp boxes */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-6">
+              {/* Box 1 — left half of the stamp image */}
+              <div data-ocid="event.schedule.item.1">
+                <div className="overflow-hidden aspect-square w-full">
+                  <img
+                    src="/assets/uploads/Fashion-Illustration-LO2-Jui-Mahalley-3--1.jpg"
+                    alt="Fashion Event stamp"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: "left center" }}
+                  />
                 </div>
-              ))}
+                <p className="mt-4 text-center font-display text-lg font-bold text-foreground">
+                  The Hottest Fashion Event Live from 2-7PM
+                </p>
+              </div>
+
+              {/* Box 2 — right half of the stamp image */}
+              <div data-ocid="event.schedule.item.2">
+                <div className="overflow-hidden aspect-square w-full">
+                  <img
+                    src="/assets/uploads/Fashion-Illustration-LO2-Jui-Mahalley-3--1.jpg"
+                    alt="Mirchi Madness AfterParty stamp"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: "right center" }}
+                  />
+                </div>
+                <p className="mt-4 text-center font-display text-lg font-bold text-foreground">
+                  Mirchi Madness : The AfterParty from 8-10PM
+                </p>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -615,7 +520,7 @@ function RSVP() {
                   You're In!
                 </h3>
                 <p className="text-muted-foreground font-body">
-                  We've got your details. See you on March 28th — dress spicy.
+                  We've got your details. See you on 25th April — dress spicy.
                 </p>
                 <Button
                   variant="outline"
@@ -728,7 +633,6 @@ function RSVP() {
 // ——————————————————————————————————————————
 
 function Footer() {
-  const year = new Date().getFullYear();
   const utm = encodeURIComponent(window.location.hostname);
 
   return (
@@ -737,11 +641,13 @@ function Footer() {
         <div className="grid sm:grid-cols-3 gap-10 mb-10">
           {/* Brand col */}
           <div>
-            <h3 className="font-display text-2xl font-bold gold-text mb-2">
-              State of Fashion
-            </h3>
+            <img
+              src="/assets/generated/sof-logo-transparent.dim_400x400.png"
+              alt="State of Fashion"
+              className="h-16 w-auto object-contain mb-3"
+            />
             <p className="text-primary font-display italic text-sm mb-3">
-              Modern Masala Max: Get Spicy
+              Let SOF cook, we've got extra masala this year🌶️
             </p>
             <p className="text-muted-foreground text-sm font-body">
               A student-led fashion initiative.
@@ -754,7 +660,7 @@ function Footer() {
               Quick Links
             </p>
             <ul className="space-y-2">
-              {["About", "Theme", "Brands", "Event", "RSVP"].map((l) => (
+              {["About", "Theme", "Event", "RSVP"].map((l) => (
                 <li key={l}>
                   <a
                     href={`#${l.toLowerCase()}`}
@@ -775,20 +681,14 @@ function Footer() {
             </p>
             <div className="flex gap-4">
               <a
-                href="https://instagram.com"
+                href="https://www.instagram.com/_stateoffashion_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                target="_blank"
+                rel="noopener noreferrer"
                 data-ocid="footer.instagram.link"
                 aria-label="Instagram"
                 className="text-muted-foreground hover:text-primary transition-colors p-2 border border-border hover:border-primary"
               >
                 <Instagram size={18} />
-              </a>
-              <a
-                href="https://x.com"
-                data-ocid="footer.twitter.link"
-                aria-label="Twitter / X"
-                className="text-muted-foreground hover:text-primary transition-colors p-2 border border-border hover:border-primary"
-              >
-                <Twitter size={18} />
               </a>
             </div>
           </div>
@@ -800,7 +700,7 @@ function Footer() {
         </div>
 
         <p className="text-center text-muted-foreground text-xs font-body tracking-wide">
-          © {year}. Built with love using{" "}
+          Built with love using{" "}
           <a
             href={`https://caffeine.ai?utm_source=caffeine-footer&utm_medium=referral&utm_content=${utm}`}
             target="_blank"
@@ -828,7 +728,6 @@ export default function App() {
         <Hero />
         <About />
         <Theme />
-        <Brands />
         <EventDetails />
         <RSVP />
       </main>

@@ -13,10 +13,35 @@ export const Submission = IDL.Record({
   'email' : IDL.Text,
   'message' : IDL.Opt(IDL.Text),
 });
+export const http_header = IDL.Record({
+  'value' : IDL.Text,
+  'name' : IDL.Text,
+});
+export const http_request_result = IDL.Record({
+  'status' : IDL.Nat,
+  'body' : IDL.Vec(IDL.Nat8),
+  'headers' : IDL.Vec(http_header),
+});
+export const TransformationInput = IDL.Record({
+  'context' : IDL.Vec(IDL.Nat8),
+  'response' : http_request_result,
+});
+export const TransformationOutput = IDL.Record({
+  'status' : IDL.Nat,
+  'body' : IDL.Vec(IDL.Nat8),
+  'headers' : IDL.Vec(http_header),
+});
 
 export const idlService = IDL.Service({
   'getAllSubmissions' : IDL.Func([], [IDL.Vec(Submission)], ['query']),
+  'getWebhookUrl' : IDL.Func([], [IDL.Text], ['query']),
+  'setWebhookUrl' : IDL.Func([IDL.Text], [], []),
   'submit' : IDL.Func([IDL.Text, IDL.Text, IDL.Opt(IDL.Text)], [], []),
+  'transform' : IDL.Func(
+      [TransformationInput],
+      [TransformationOutput],
+      ['query'],
+    ),
 });
 
 export const idlInitArgs = [];
@@ -27,10 +52,32 @@ export const idlFactory = ({ IDL }) => {
     'email' : IDL.Text,
     'message' : IDL.Opt(IDL.Text),
   });
+  const http_header = IDL.Record({ 'value' : IDL.Text, 'name' : IDL.Text });
+  const http_request_result = IDL.Record({
+    'status' : IDL.Nat,
+    'body' : IDL.Vec(IDL.Nat8),
+    'headers' : IDL.Vec(http_header),
+  });
+  const TransformationInput = IDL.Record({
+    'context' : IDL.Vec(IDL.Nat8),
+    'response' : http_request_result,
+  });
+  const TransformationOutput = IDL.Record({
+    'status' : IDL.Nat,
+    'body' : IDL.Vec(IDL.Nat8),
+    'headers' : IDL.Vec(http_header),
+  });
   
   return IDL.Service({
     'getAllSubmissions' : IDL.Func([], [IDL.Vec(Submission)], ['query']),
+    'getWebhookUrl' : IDL.Func([], [IDL.Text], ['query']),
+    'setWebhookUrl' : IDL.Func([IDL.Text], [], []),
     'submit' : IDL.Func([IDL.Text, IDL.Text, IDL.Opt(IDL.Text)], [], []),
+    'transform' : IDL.Func(
+        [TransformationInput],
+        [TransformationOutput],
+        ['query'],
+      ),
   });
 };
 

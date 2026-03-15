@@ -89,14 +89,35 @@ export class ExternalBlob {
         return this;
     }
 }
+export interface TransformationInput {
+    context: Uint8Array;
+    response: http_request_result;
+}
+export interface TransformationOutput {
+    status: bigint;
+    body: Uint8Array;
+    headers: Array<http_header>;
+}
 export interface Submission {
     name: string;
     email: string;
     message?: string;
 }
+export interface http_header {
+    value: string;
+    name: string;
+}
+export interface http_request_result {
+    status: bigint;
+    body: Uint8Array;
+    headers: Array<http_header>;
+}
 export interface backendInterface {
     getAllSubmissions(): Promise<Array<Submission>>;
+    getWebhookUrl(): Promise<string>;
+    setWebhookUrl(url: string): Promise<void>;
     submit(name: string, email: string, message: string | null): Promise<void>;
+    transform(input: TransformationInput): Promise<TransformationOutput>;
 }
 import type { Submission as _Submission } from "./declarations/backend.did.d.ts";
 export class Backend implements backendInterface {
@@ -115,6 +136,34 @@ export class Backend implements backendInterface {
             return from_candid_vec_n1(this._uploadFile, this._downloadFile, result);
         }
     }
+    async getWebhookUrl(): Promise<string> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.getWebhookUrl();
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.getWebhookUrl();
+            return result;
+        }
+    }
+    async setWebhookUrl(arg0: string): Promise<void> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.setWebhookUrl(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.setWebhookUrl(arg0);
+            return result;
+        }
+    }
     async submit(arg0: string, arg1: string, arg2: string | null): Promise<void> {
         if (this.processError) {
             try {
@@ -126,6 +175,20 @@ export class Backend implements backendInterface {
             }
         } else {
             const result = await this.actor.submit(arg0, arg1, to_candid_opt_n5(this._uploadFile, this._downloadFile, arg2));
+            return result;
+        }
+    }
+    async transform(arg0: TransformationInput): Promise<TransformationOutput> {
+        if (this.processError) {
+            try {
+                const result = await this.actor.transform(arg0);
+                return result;
+            } catch (e) {
+                this.processError(e);
+                throw new Error("unreachable");
+            }
+        } else {
+            const result = await this.actor.transform(arg0);
             return result;
         }
     }

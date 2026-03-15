@@ -15,9 +15,27 @@ export interface Submission {
   'email' : string,
   'message' : [] | [string],
 }
+export interface TransformationInput {
+  'context' : Uint8Array,
+  'response' : http_request_result,
+}
+export interface TransformationOutput {
+  'status' : bigint,
+  'body' : Uint8Array,
+  'headers' : Array<http_header>,
+}
+export interface http_header { 'value' : string, 'name' : string }
+export interface http_request_result {
+  'status' : bigint,
+  'body' : Uint8Array,
+  'headers' : Array<http_header>,
+}
 export interface _SERVICE {
   'getAllSubmissions' : ActorMethod<[], Array<Submission>>,
+  'getWebhookUrl' : ActorMethod<[], string>,
+  'setWebhookUrl' : ActorMethod<[string], undefined>,
   'submit' : ActorMethod<[string, string, [] | [string]], undefined>,
+  'transform' : ActorMethod<[TransformationInput], TransformationOutput>,
 }
 export declare const idlService: IDL.ServiceClass;
 export declare const idlInitArgs: IDL.Type[];

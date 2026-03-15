@@ -45,10 +45,11 @@ actor {
         case (?m) { m };
       };
 
+      // Send as "phone" to match the deployed Apps Script field name
       let jsonBody : Text =
         "{\"name\":\"" # name #
         "\",\"email\":\"" # email #
-        "\",\"message\":\"" # msg # "\"}";
+        "\",\"phone\":\"" # msg # "\"}";
 
       let contentTypeHeader : OutCall.Header = {
         name = "Content-Type";

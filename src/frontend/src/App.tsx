@@ -8,6 +8,12 @@ import { Calendar, Instagram, MapPin, Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useRef, useState } from "react";
 import { toast } from "sonner";
+import heroBanner from "/assets/uploads/Fashion-Illustration-LO2-Jui-Mahalley-2--1.jpg";
+import logoImg from "/assets/uploads/Screenshot-2026-03-15-at-15.46.50-1.png";
+import curtainPoster from "/assets/uploads/Screenshot-2026-03-15-at-21.11.25-3-1.png";
+import scheduleLeft from "/assets/uploads/Screenshot-2026-03-16-at-00.08.37-2.png";
+import scheduleRight from "/assets/uploads/Screenshot-2026-03-16-at-00.08.51-1.png";
+import mudraHands from "/assets/uploads/image-1.png";
 
 // ——————————————————————————————————————————
 // Nav
@@ -32,7 +38,7 @@ function Nav() {
           className="flex items-center gap-3"
         >
           <img
-            src="/assets/generated/sof-logo-transparent.dim_400x400.png"
+            src={logoImg}
             alt="State of Fashion"
             className="h-10 w-auto object-contain"
           />
@@ -106,7 +112,7 @@ function Hero() {
       {/* Artwork — object-contain so nothing gets cut */}
       <div className="flex-1 w-full flex items-center justify-center">
         <img
-          src="/assets/uploads/ChatGPT-Image-Mar-15-2026-07_19_06-PM-1-1.png"
+          src={heroBanner}
           alt="State of Fashion 2026"
           className="w-full h-full object-contain"
           style={{ maxHeight: "calc(100vh - 120px)" }}
@@ -222,7 +228,7 @@ function Theme() {
             className="absolute inset-0"
           >
             <img
-              src="/assets/uploads/Screenshot-2026-03-15-at-21.11.25-3-1.png"
+              src={curtainPoster}
               alt="Modern Masala Max: Get Spicy — SOF 2026"
               className="absolute inset-0 w-full h-full object-contain"
             />
@@ -301,7 +307,7 @@ function Theme() {
                 className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none"
               >
                 <img
-                  src="/assets/uploads/image-1.png"
+                  src={mudraHands}
                   alt="Hands drawing curtains"
                   className="w-64 sm:w-80 object-contain drop-shadow-xl"
                 />
@@ -416,16 +422,15 @@ function EventDetails() {
               Schedule
             </h3>
 
-            {/* Two colourful stamp boxes */}
+            {/* Two colourful stamp boxes side by side */}
             <div className="grid grid-cols-2 gap-3 sm:gap-6">
-              {/* Box 1 — left half of the stamp image */}
+              {/* Box 1 — left stamp */}
               <div data-ocid="event.schedule.item.1">
                 <div className="overflow-hidden aspect-square w-full">
                   <img
-                    src="/assets/uploads/Fashion-Illustration-LO2-Jui-Mahalley-3--1.jpg"
+                    src={scheduleLeft}
                     alt="Fashion Event stamp"
-                    className="w-full h-full object-cover"
-                    style={{ objectPosition: "left center" }}
+                    className="w-full h-full object-contain"
                   />
                 </div>
                 <p className="mt-4 text-center font-display text-lg font-bold text-foreground">
@@ -433,14 +438,13 @@ function EventDetails() {
                 </p>
               </div>
 
-              {/* Box 2 — right half of the stamp image */}
+              {/* Box 2 — right stamp */}
               <div data-ocid="event.schedule.item.2">
                 <div className="overflow-hidden aspect-square w-full">
                   <img
-                    src="/assets/uploads/Fashion-Illustration-LO2-Jui-Mahalley-3--1.jpg"
+                    src={scheduleRight}
                     alt="Mirchi Madness AfterParty stamp"
-                    className="w-full h-full object-cover"
-                    style={{ objectPosition: "right center" }}
+                    className="w-full h-full object-contain"
                   />
                 </div>
                 <p className="mt-4 text-center font-display text-lg font-bold text-foreground">
@@ -642,7 +646,7 @@ function Footer() {
           {/* Brand col */}
           <div>
             <img
-              src="/assets/generated/sof-logo-transparent.dim_400x400.png"
+              src={logoImg}
               alt="State of Fashion"
               className="h-16 w-auto object-contain mb-3"
             />

@@ -109,18 +109,17 @@ function Hero() {
       id="hero"
       className="relative min-h-screen flex flex-col items-center justify-between bg-white"
     >
-      {/* Artwork — object-contain so nothing gets cut */}
-      <div className="flex-1 w-full flex items-center justify-center">
+      {/* Artwork — full bleed, fills entire banner */}
+      <div className="absolute inset-0 w-full h-full">
         <img
           src={heroBanner}
           alt="State of Fashion 2026"
-          className="w-full h-full object-contain"
-          style={{ maxHeight: "calc(100vh - 120px)" }}
+          className="w-full h-full object-cover"
         />
       </div>
 
       {/* RSVP button pinned at bottom */}
-      <div className="w-full flex items-center justify-center pb-10">
+      <div className="relative z-10 w-full flex items-center justify-center pb-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
